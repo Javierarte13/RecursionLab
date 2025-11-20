@@ -15,7 +15,14 @@ using namespace std;
  * @return A valid, non-negative integer.
  */
 int getNonNegativeIntInput(string prompt) {
-
+    string input;
+    std::cout << prompt;
+    std::cin >> input;
+    int choice = atoi( input.c_str() );
+    if (choice < 0) {
+        throw std::invalid_argument("Invalid input");
+    }
+    return choice;
 }
 
 /**
@@ -28,7 +35,11 @@ int getNonNegativeIntInput(string prompt) {
  * @return A valid, positive integer.
  */
 int getPositiveIntInput(string prompt) {
-
+    int choice = getNonNegativeIntInput(prompt);
+    if (choice < 1) {
+        throw std::invalid_argument("Invalid input");
+    }
+    return choice;
 }
 
 
